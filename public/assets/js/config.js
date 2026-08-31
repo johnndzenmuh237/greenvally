@@ -8,12 +8,12 @@
  */
 window.SMS_CONFIG = {
   FIREBASE: {
-    apiKey: 'REPLACE_WITH_FIREBASE_API_KEY',
-    authDomain: 'REPLACE_WITH_PROJECT_ID.firebaseapp.com',
-    projectId: 'REPLACE_WITH_PROJECT_ID',
-    storageBucket: 'REPLACE_WITH_PROJECT_ID.appspot.com',
-    messagingSenderId: 'REPLACE_WITH_SENDER_ID',
-    appId: 'REPLACE_WITH_APP_ID',
+     apiKey: "AIzaSyB4zLVvw6SVuFa7TxU4Ee7Ic7381K6Kz0s",
+    authDomain: "swiftchain-827f2.firebaseapp.com",
+    projectId: "swiftchain-827f2",
+    storageBucket: "swiftchain-827f2.firebasestorage.app",
+    messagingSenderId: "709059558659",
+    appId: "1:709059558659:web:7c3eb1d6ddba07bb14bd36",
   },
   API_BASE_URL: 'https://your-api.example.com/api',
   SCHOOL_NAME: 'Green Valley Bilingual Academy',
