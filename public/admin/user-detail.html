@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit user dashboard — Vaultex Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+<link rel="stylesheet" href="../assets/css/responsive.css">
+<style>
+.edit-section { background:var(--ink-soft); border:1px solid var(--line); border-radius:var(--radius-md); padding:28px; margin-bottom:24px; }
+.edit-section h3 { margin-bottom:20px; font-size:1rem; }
+.save-bar { position:sticky; bottom:0; background:var(--ink-soft); border-top:1px solid var(--line);
+  padding:16px 32px; display:flex; align-items:center; justify-content:space-between; gap:16px; z-index:50; }
+#save-status { font-size:.85rem; color:var(--mint); display:none; }
+.tx-row { display:grid; grid-template-columns:1fr 1fr 1.2fr 1fr auto; gap:10px; margin-bottom:10px; align-items:center; }
+.tx-row input, .tx-row select { padding:9px 12px; border-radius:7px; border:1px solid var(--line);
+  background:var(--ink-raise); color:var(--paper); font-family:inherit; font-size:.85rem; width:100%; }
+.remove-tx { background:none; border:1px solid var(--line); border-radius:7px; padding:9px 12px;
+  color:var(--muted); cursor:pointer; }
+.remove-tx:hover { border-color:var(--coral); color:var(--coral); }
+</style>
+</head>
+<body>
+
+<div class="dash-shell">
+  <aside class="dash-sidebar">
+    <a href="../index.html" class="nav-logo"><span class="mark">V</span><span>Admin</span></a>
+    <nav class="dash-nav">
+      <a href="index.html">⌂ <span class="label">Overview</span></a>
+      <a href="users.html" class="active">◉ <span class="label">All users</span></a>
+      <a href="kyc.html">⛉ <span class="label">KYC review</span></a>
+      <a href="transactions.html">⇵ <span class="label">Transactions</span></a>
+      <a href="markets.html">⌗ <span class="label">Markets</span></a>
+      <a href="investments.html">◎ <span class="label">Investment plans</span></a>
+      <a href="support.html">☎ <span class="label">Support tickets</span></a>
+      <a href="settings.html">⚙ <span class="label">Platform settings</span></a>
+    </nav>
+  </aside>
+
+  <main class="dash-main" style="padding-bottom:80px;">
+    <div class="dash-topbar">
+      <div>
+        <a href="index.html" style="color:var(--muted);font-size:.85rem;">← Back to users</a>
+        <h2 class="mb-0" style="font-size:1.5rem;margin-top:6px;">
+          Editing: <span id="user-label" style="color:var(--mint);">…</span>
+        </h2>
+        <p class="mb-0" style="font-size:.85rem;color:var(--muted);">
+          Changes save instantly and appear on this user's dashboard in real time.
+        </p>
+      </div>
+      <div class="flex" style="gap:14px;">
+        <button class="theme-toggle">☾</button>
+        <button class="btn btn-ghost btn-sm" data-logout>Log out</button>
+      </div>
+    </div>
+
+    <!-- Read-only profile info -->
+    <div class="edit-section">
+      <h3>Account info (read-only)</h3>
+      <div class="grid cols-3" style="gap:16px;">
+        <div><label style="font-size:.78rem;color:var(--muted);display:block;margin-bottom:4px;">Full name</label>
+          <span id="view-name" style="font-weight:600;">—</span></div>
+        <div><label style="font-size:.78rem;color:var(--muted);display:block;margin-bottom:4px;">Email</label>
+          <span id="view-email" style="font-family:var(--font-mono);font-size:.88rem;">—</span></div>
+        <div><label style="font-size:.78rem;color:var(--muted);display:block;margin-bottom:4px;">Joined</label>
+          <span id="view-joined">—</span></div>
+      </div>
+    </div>
+
+    <!-- KYC level -->
+    <div class="edit-section">
+      <h3>KYC level</h3>
+      <div class="field">
+        <select id="edit-kyc">
+          <option value="0">Level 0 — Not verified</option>
+          <option value="1">Level 1 — Email verified</option>
+          <option value="2">Level 2 — ID verified ($100K limit)</option>
+          <option value="3">Level 3 — Address verified (Unlimited)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Balance & stats -->
+    <div class="edit-section">
+      <h3>Portfolio balances &amp; stats</h3>
+      <div class="grid cols-2" style="gap:16px;">
+        <div class="field">
+          <label>Total balance (USD)</label>
+          <input type="number" id="edit-balance" placeholder="0.00" step="0.01" min="0">
+        </div>
+        <div class="field">
+          <label>Balance change % (e.g. 4.8 or -2.1)</label>
+          <input type="number" id="edit-balance-change" placeholder="0.00" step="0.01">
+        </div>
+        <div class="field">
+          <label>Deposited this month (USD)</label>
+          <input type="number" id="edit-deposited" placeholder="0.00" step="0.01" min="0">
+        </div>
+        <div class="field">
+          <label>Staking rewards (USD)</label>
+          <input type="number" id="edit-rewards" placeholder="0.00" step="0.01" min="0">
+        </div>
+        <div class="field">
+          <label>Withdrawn this month (USD)</label>
+          <input type="number" id="edit-withdrawn" placeholder="0.00" step="0.01" min="0">
+        </div>
+      </div>
+    </div>
+
+    <!-- Allocation -->
+    <div class="edit-section">
+      <h3>Portfolio allocation %</h3>
+      <p style="font-size:.83rem;margin-bottom:16px;">Enter the percentage for each asset class. Should add up to 100%.</p>
+      <div class="grid cols-4" style="gap:16px;">
+        <div class="field"><label>BTC %</label><input type="number" id="alloc-btc" placeholder="0" min="0" max="100"></div>
+        <div class="field"><label>ETH %</label><input type="number" id="alloc-eth" placeholder="0" min="0" max="100"></div>
+        <div class="field"><label>Altcoins %</label><input type="number" id="alloc-alt" placeholder="0" min="0" max="100"></div>
+        <div class="field"><label>Stablecoins %</label><input type="number" id="alloc-stable" placeholder="0" min="0" max="100"></div>
+      </div>
+    </div>
+
+    <!-- Transactions -->
+    <div class="edit-section">
+      <h3>Transactions</h3>
+      <p style="font-size:.83rem;margin-bottom:16px;">
+        Add or remove transaction rows. These appear in the user's recent transactions table immediately on save.
+      </p>
+      <div style="font-size:.75rem;color:var(--muted);display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr auto;gap:10px;margin-bottom:8px;padding:0 4px;">
+        <span>Date</span><span>Type</span><span>Amount</span><span>Status</span><span></span>
+      </div>
+      <div id="tx-rows"></div>
+      <button type="button" id="add-tx-row" class="btn btn-ghost btn-sm" style="margin-top:8px;">
+        + Add transaction row
+      </button>
+    </div>
+
+    <!-- Admin announcement -->
+    <div class="edit-section">
+      <h3>Message to user</h3>
+      <p style="font-size:.83rem;margin-bottom:12px;">
+        This appears as a highlighted banner at the top of the user's dashboard. Leave blank to hide it.
+      </p>
+      <div class="field">
+        <textarea id="edit-announcement" rows="3"
+          placeholder="e.g. Your investment plan payout of $1,200 has been credited."
+          style="width:100%;padding:13px 16px;border-radius:8px;border:1px solid var(--line);
+                 background:var(--ink-raise);color:var(--paper);font-family:inherit;"></textarea>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Sticky save bar -->
+<div class="save-bar">
+  <div>
+    <span id="save-status">✓ Saved — changes are live on the user's screen.</span>
+  </div>
+  <button class="btn btn-primary btn-lg" id="save-btn">Save &amp; push to user</button>
+</div>
+
+<script src="../assets/js/main.js"></script>
+
+<script type="module">
+import { auth, db } from '../assets/js/firebase-config.js';
+import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {
+  doc, getDoc, updateDoc, onSnapshot
+} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+const params  = new URLSearchParams(location.search);
+const targetUid = params.get('uid');
+if (!targetUid) { location.href = 'index.html'; }
+
+// Logout
+document.querySelectorAll('[data-logout]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    await signOut(auth);
+    window.location.href = '/auth/login.html';
+  });
+});
+
+// --- Transaction rows ---
+let txRows = [];
+
+function renderTxRows() {
+  const container = document.getElementById('tx-rows');
+  if (txRows.length === 0) {
+    container.innerHTML = '<p style="color:var(--muted);font-size:.85rem;padding:8px 0;">No transactions. Click "+ Add transaction row" to add one.</p>';
+    return;
+  }
+  container.innerHTML = txRows.map((tx, i) => `
+    <div class="tx-row" data-i="${i}">
+      <input type="text" value="${tx.date||''}"   placeholder="Jun 24, 2026"  data-field="date">
+      <input type="text" value="${tx.type||''}"   placeholder="Deposit"       data-field="type">
+      <input type="text" value="${tx.amount||''}" placeholder="0.42 BTC"      data-field="amount">
+      <select data-field="status">
+        <option value="Completed" ${tx.status==='Completed'?'selected':''}>Completed</option>
+        <option value="Pending"   ${tx.status==='Pending'  ?'selected':''}>Pending</option>
+        <option value="Failed"    ${tx.status==='Failed'   ?'selected':''}>Failed</option>
+      </select>
+      <button class="remove-tx" data-remove="${i}">✕</button>
+    </div>`).join('');
+
+  container.querySelectorAll('[data-field]').forEach(el => {
+    el.addEventListener('change', () => {
+      const row = el.closest('[data-i]');
+      const idx = parseInt(row.dataset.i);
+      txRows[idx][el.dataset.field] = el.value;
+    });
+    el.addEventListener('input', () => {
+      const row = el.closest('[data-i]');
+      const idx = parseInt(row.dataset.i);
+      txRows[idx][el.dataset.field] = el.value;
+    });
+  });
+  container.querySelectorAll('[data-remove]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      txRows.splice(parseInt(btn.dataset.remove), 1);
+      renderTxRows();
+    });
+  });
+}
+
+document.getElementById('add-tx-row').addEventListener('click', () => {
+  txRows.push({ date: '', type: 'Deposit', amount: '', status: 'Completed' });
+  renderTxRows();
+});
+
+// --- Load user data into form ---
+function populateForm(data) {
+  document.getElementById('user-label').textContent =
+    `${data.firstName || ''} ${data.lastName || ''}`.trim();
+  document.getElementById('view-name').textContent =
+    `${data.firstName || ''} ${data.lastName || ''}`.trim();
+  document.getElementById('view-email').textContent  = data.email || '';
+  document.getElementById('view-joined').textContent =
+    data.createdAt?.toDate ? data.createdAt.toDate().toLocaleDateString() : '—';
+
+  document.getElementById('edit-kyc').value = data.kycLevel || 0;
+
+  const d = data.dashboard || {};
+  document.getElementById('edit-balance').value         = d.balance        || 0;
+  document.getElementById('edit-balance-change').value  = d.balanceChange  || 0;
+  document.getElementById('edit-deposited').value       = d.deposited30d   || 0;
+  document.getElementById('edit-rewards').value         = d.stakingRewards || 0;
+  document.getElementById('edit-withdrawn').value       = d.withdrawn30d   || 0;
+  document.getElementById('edit-announcement').value    = d.announcement   || '';
+
+  const alloc = d.allocation || {};
+  document.getElementById('alloc-btc').value    = alloc.btc         || 0;
+  document.getElementById('alloc-eth').value    = alloc.eth         || 0;
+  document.getElementById('alloc-alt').value    = alloc.altcoins    || 0;
+  document.getElementById('alloc-stable').value = alloc.stablecoins || 0;
+
+  txRows = Array.isArray(d.transactions) ? [...d.transactions] : [];
+  renderTxRows();
+}
+
+// --- Save ---
+document.getElementById('save-btn').addEventListener('click', async () => {
+  const btn = document.getElementById('save-btn');
+  btn.disabled   = true;
+  btn.textContent = 'Saving…';
+
+  const payload = {
+    kycLevel: parseInt(document.getElementById('edit-kyc').value) || 0,
+    dashboard: {
+      balance:        parseFloat(document.getElementById('edit-balance').value)        || 0,
+      balanceChange:  parseFloat(document.getElementById('edit-balance-change').value) || 0,
+      deposited30d:   parseFloat(document.getElementById('edit-deposited').value)      || 0,
+      stakingRewards: parseFloat(document.getElementById('edit-rewards').value)        || 0,
+      withdrawn30d:   parseFloat(document.getElementById('edit-withdrawn').value)      || 0,
+      allocation: {
+        btc:         parseFloat(document.getElementById('alloc-btc').value)    || 0,
+        eth:         parseFloat(document.getElementById('alloc-eth').value)    || 0,
+        altcoins:    parseFloat(document.getElementById('alloc-alt').value)    || 0,
+        stablecoins: parseFloat(document.getElementById('alloc-stable').value) || 0
+      },
+      transactions: txRows,
+      announcement: document.getElementById('edit-announcement').value.trim()
+    }
+  };
+
+  try {
+    await updateDoc(doc(db, 'users', targetUid), payload);
+    const status = document.getElementById('save-status');
+    status.style.display = 'block';
+    setTimeout(() => { status.style.display = 'none'; }, 4000);
+  } catch (err) {
+    alert('Error saving: ' + err.message);
+  } finally {
+    btn.disabled    = false;
+    btn.textContent = 'Save & push to user';
+  }
+});
+
+// --- Auth check ---
+onAuthStateChanged(auth, async user => {
+  if (!user) { window.location.href = '/auth/login.html'; return; }
+  const mySnap = await getDoc(doc(db, 'users', user.uid));
+  if (!mySnap.exists() || mySnap.data().role !== 'admin') {
+    window.location.href = '/dashboard/dashboard.html';
+    return;
+  }
+  // Load target user — one-time (form is the source of truth until saved)
+  const targetSnap = await getDoc(doc(db, 'users', targetUid));
+  if (!targetSnap.exists()) { alert('User not found.'); location.href = 'index.html'; return; }
+  populateForm(targetSnap.data());
+});
+</script>
+</body>
+</html>

@@ -65,33 +65,14 @@
       </div>
     </div>
 
-    <div class="hero-visual" aria-hidden="true">
-      <svg viewBox="0 0 460 460" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#3457c4"/>
-            <stop offset="100%" stop-color="#12203d"/>
-          </linearGradient>
-        </defs>
-        <circle class="spin-slow" cx="230" cy="230" r="188" fill="none" stroke="#e0a93a" stroke-width="1.5" stroke-dasharray="2 10" opacity="0.5"/>
-        <circle class="pulse-soft" cx="230" cy="230" r="150" fill="#e7ecfb"/>
-        <g class="float-slow">
-          <rect x="130" y="150" width="200" height="150" rx="16" fill="url(#g1)"/>
-          <rect x="150" y="130" width="160" height="26" rx="8" fill="#e0a93a"/>
-          <rect x="155" y="185" width="60" height="10" rx="5" fill="rgba(255,255,255,.85)"/>
-          <rect x="155" y="205" width="120" height="10" rx="5" fill="rgba(255,255,255,.55)"/>
-          <rect x="155" y="225" width="90" height="10" rx="5" fill="rgba(255,255,255,.55)"/>
-          <circle cx="270" cy="260" r="20" fill="#e0a93a"/>
-        </g>
-        <g class="float-slower">
-          <circle cx="105" cy="330" r="30" fill="#fbf1dc" stroke="#e0a93a" stroke-width="2"/>
-          <text x="105" y="338" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="18" fill="#c78f22" font-weight="700">A+</text>
-        </g>
-        <g class="float-slow" style="animation-delay:-3s;">
-          <circle cx="355" cy="120" r="24" fill="#1e8e5a" opacity="0.15"/>
-          <path d="M343 120 l8 8 l16 -16" stroke="#1e8e5a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </svg>
+    <div class="hero-photo-frame">
+      <div class="frame-shape" aria-hidden="true"></div>
+      <div class="photo">
+        <img src="/assets/images/hero-campus.jpg" alt="Green Valley Bilingual Academy students celebrating" />
+        <div class="photo-cap">Green Valley graduates<span>Class of 2026</span></div>
+      </div>
+      <div class="hero-float-badge top-left"><span class="ico">🏆</span><div><strong>96%</strong><span>Exam pass rate</span></div></div>
+      <div class="hero-float-badge bottom-right"><span class="ico">🎓</span><div><strong>14+ yrs</strong><span>of excellence</span></div></div>
     </div>
   </div>
 </section>
@@ -186,15 +167,15 @@
     </div>
     <div class="img-grid">
       <div data-reveal data-reveal-delay="1">
-        <div class="ph-photo wide"><img src="/assets/images/class-nursery.jpg" alt="Nursery classroom at Green Valley Academy" onerror="this.remove()" /><svg class="ph-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 7l10 5 10-5-10-5Zm0 7L4 5.5 12 2l8 3.5L12 9Zm0 3-8-4v6l8 4 8-4V8l-8 4Z"/></svg></div>
+        <div class="ph-photo wide"><svg class="ph-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 7l10 5 10-5-10-5Zm0 7L4 5.5 12 2l8 3.5L12 9Zm0 3-8-4v6l8 4 8-4V8l-8 4Z"/></svg></div>
         <h3 style="margin-top:12px;">Nursery</h3><p class="text-muted">Play-based early learning for ages 3–5, building language, motor skills and social confidence.</p>
       </div>
       <div data-reveal data-reveal-delay="2">
-        <div class="ph-photo wide"><img src="/assets/images/class-primary.jpg" alt="Primary classroom at Green Valley Academy" onerror="this.remove()" /><svg class="ph-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 7l10 5 10-5-10-5Zm0 7L4 5.5 12 2l8 3.5L12 9Zm0 3-8-4v6l8 4 8-4V8l-8 4Z"/></svg></div>
+        <div class="photo-tile wide"><img src="/assets/images/class-primary.jpg" alt="Primary student at Green Valley Academy working on a laptop" /><div class="tile-cap">Primary · Class 1–6</div></div>
         <h3 style="margin-top:12px;">Primary</h3><p class="text-muted">Class 1 through Class 6, bilingual curriculum with strong literacy and numeracy foundations.</p>
       </div>
       <div data-reveal data-reveal-delay="3">
-        <div class="ph-photo wide"><img src="/assets/images/class-secondary.jpg" alt="Secondary classroom at Green Valley Academy" onerror="this.remove()" /><svg class="ph-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 7l10 5 10-5-10-5Zm0 7L4 5.5 12 2l8 3.5L12 9Zm0 3-8-4v6l8 4 8-4V8l-8 4Z"/></svg></div>
+        <div class="photo-tile wide"><img src="/assets/images/class-secondary.jpg" alt="Secondary student at Green Valley Academy in front of a mathematics chalkboard" /><div class="tile-cap">Secondary · Form 1–5</div></div>
         <h3 style="margin-top:12px;">Secondary</h3><p class="text-muted">Form 1 through Form 5, exam-focused with dedicated science, arts and languages tracks.</p>
       </div>
     </div>
@@ -212,7 +193,7 @@
     </div>
     <div class="card-grid">
       <div class="facility-card" data-reveal data-reveal-delay="1">
-        <div class="thumb"><img src="/assets/images/illustrations/library-reading.svg" alt="Green Valley Academy library" loading="lazy" /></div>
+        <div class="thumb"><img src="/assets/images/facility-library.jpg" alt="Green Valley Academy library" loading="lazy" /></div>
         <div class="body"><h3>Library & Reading Room</h3><p class="text-muted">Thousands of titles across both languages, open before and after school hours.</p></div>
       </div>
       <div class="facility-card" data-reveal data-reveal-delay="2">

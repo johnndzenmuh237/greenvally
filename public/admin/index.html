@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Vaultex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+<link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+<div class="dash-shell">
+  <aside class="dash-sidebar">
+    <a href="../index.html" class="nav-logo"><span class="mark">V</span><span>Admin</span></a>
+    <nav class="dash-nav">
+      <a href="index.html" class="active">⌂ <span class="label">Overview</span></a>
+      <a href="users.html">◉ <span class="label">All users</span></a>
+      <a href="kyc.html">⛉ <span class="label">KYC review</span></a>
+      <a href="transactions.html">⇵ <span class="label">Transactions</span></a>
+      <a href="markets.html">⌗ <span class="label">Markets</span></a>
+      <a href="investments.html">◎ <span class="label">Investment plans</span></a>
+      <a href="support.html">☎ <span class="label">Support tickets</span></a>
+      <a href="settings.html">⚙ <span class="label">Platform settings</span></a>
+    </nav>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-topbar">
+      <div>
+        <h2 class="mb-0" style="font-size:1.5rem;">Admin overview</h2>
+        <p class="mb-0" style="font-size:.88rem;">Logged in as <span id="admin-email" style="color:var(--mint);"></span></p>
+      </div>
+      <div class="flex" style="gap:14px;">
+        <button class="theme-toggle">☾</button>
+        <button class="btn btn-ghost btn-sm" data-logout>Log out</button>
+      </div>
+    </div>
+
+    <!-- Platform stats -->
+    <div class="dash-grid-3" style="margin-bottom:24px;">
+      <div class="widget quick-stat">
+        <div class="ico mint">◉</div>
+        <div><strong id="stat-users">—</strong><span>Registered users</span></div>
+      </div>
+      <div class="widget quick-stat">
+        <div class="ico gold">⌗</div>
+        <div><strong id="stat-volume">—</strong><span>Platform AUM</span></div>
+      </div>
+      <div class="widget quick-stat">
+        <div class="ico coral">⚑</div>
+        <div><strong id="stat-pending">—</strong><span>Pending KYC</span></div>
+      </div>
+    </div>
+
+    <!-- Real users table — populated from Firestore -->
+    <div class="widget">
+      <div class="widget-head">
+        <h3>All users — click Manage to edit any dashboard</h3>
+        <div class="dash-search" style="min-width:0;">
+          <span>⌕</span>
+          <input type="text" id="user-search" placeholder="Search by name or email…">
+        </div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Balance</th>
+            <th>KYC</th>
+            <th>Joined</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="users-table-body">
+          <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:40px;">
+            Loading users…
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/charts.js"></script>
+
+<script type="module">
+import { auth, db } from '../assets/js/firebase-config.js';
+import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import {
+  collection, onSnapshot, doc, getDoc, query, orderBy
+} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+// Logout
+document.querySelectorAll('[data-logout]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    await signOut(auth);
+    window.location.href = '/auth/login.html';
+  });
+});
+
+let allUsers = [];
+
+function renderUsers(users) {
+  const tbody = document.getElementById('users-table-body');
+  if (users.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:40px;">No users found.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = users.map(u => {
+    const balance = (u.dashboard?.balance || 0).toLocaleString(undefined, { maximumFractionDigits: 2 });
+    const joined  = u.createdAt?.toDate ? u.createdAt.toDate().toLocaleDateString() : '—';
+    const kycBadge = u.kycLevel >= 2
+      ? '<span class="pill pill-up">Verified</span>'
+      : '<span class="pill pill-down">Pending</span>';
+    const roleBadge = u.role === 'admin'
+      ? '<span class="badge" style="color:var(--gold);background:var(--gold-dim);">Admin</span>'
+      : '<span class="badge">User</span>';
+    return `<tr data-uid="${u.uid}">
+      <td><strong>${u.firstName || ''} ${u.lastName || ''}</strong></td>
+      <td style="color:var(--muted);font-size:.85rem;">${u.email || ''}</td>
+      <td>${roleBadge}</td>
+      <td class="mono">$${balance}</td>
+      <td>${kycBadge}</td>
+      <td class="mono">${joined}</td>
+      <td>
+        <a href="user-detail.html?uid=${u.uid}" class="btn btn-sm btn-primary">Manage</a>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// Search filter
+document.getElementById('user-search').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase();
+  const filtered = q
+    ? allUsers.filter(u =>
+        (u.firstName + ' ' + u.lastName + ' ' + u.email).toLowerCase().includes(q))
+    : allUsers;
+  renderUsers(filtered);
+});
+
+onAuthStateChanged(auth, async user => {
+  if (!user) { window.location.href = '/auth/login.html'; return; }
+
+  // Verify admin
+  const mySnap = await getDoc(doc(db, 'users', user.uid));
+  if (!mySnap.exists() || mySnap.data().role !== 'admin') {
+    window.location.href = '/dashboard/dashboard.html';
+    return;
+  }
+  document.getElementById('admin-email').textContent = user.email;
+
+  // Real-time listener on all users
+  const q = query(collection(db, 'users'), orderBy('createdAt', 'desc'));
+  onSnapshot(q, snap => {
+    allUsers = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
+
+    // Platform stats
+    document.getElementById('stat-users').textContent = allUsers.length.toLocaleString();
+    const totalAUM = allUsers.reduce((s, u) => s + (u.dashboard?.balance || 0), 0);
+    document.getElementById('stat-volume').textContent =
+      '$' + totalAUM.toLocaleString(undefined, { maximumFractionDigits: 0 });
+    const pendingKYC = allUsers.filter(u => (u.kycLevel || 0) < 2).length;
+    document.getElementById('stat-pending').textContent = pendingKYC;
+
+    renderUsers(allUsers);
+  });
+});
+</script>
+</body>
+</html>

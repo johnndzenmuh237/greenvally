@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Vaultex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/dashboard.css">
+<link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+<div class="dash-shell">
+  <aside class="dash-sidebar">
+    <a href="../index.html" class="nav-logo"><span class="mark">V</span><span>Vaultex</span></a>
+    <nav class="dash-nav">
+      <a href="dashboard.html" class="active">⌂ <span class="label">Overview</span></a>
+      <a href="assets.html">◇ <span class="label">Assets</span></a>
+      <a href="transactions.html">⇵ <span class="label">Transactions</span></a>
+      <a href="deposits.html">⬇ <span class="label">Deposits</span></a>
+      <a href="withdrawals.html">⬆ <span class="label">Withdrawals</span></a>
+      <a href="trading-history.html">⌗ <span class="label">Trading history</span></a>
+      <div class="group-label">Account</div>
+      <a href="profile.html">◉ <span class="label">Profile</span></a>
+      <a href="security.html">⛉ <span class="label">Security</span></a>
+      <a href="notifications.html">⚑ <span class="label">Notifications</span></a>
+      <a href="api-management.html">⌬ <span class="label">API keys</span></a>
+      <a href="settings.html">⚙ <span class="label">Settings</span></a>
+    </nav>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-topbar">
+      <div>
+        <button class="sidebar-burger" data-sidebar-toggle aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+        <h2 class="mb-0" style="font-size:1.5rem;">
+          Welcome back, <span id="user-name">…</span>
+        </h2>
+        <p class="mb-0" style="font-size:.88rem;">Real-time portfolio overview.</p>
+      </div>
+      <div class="flex" style="gap:14px;">
+        <button class="theme-toggle" aria-label="Toggle theme">☾</button>
+        <button class="btn btn-ghost btn-sm" data-logout>Log out</button>
+      </div>
+    </div>
+
+    <!-- Admin announcement banner (visible when admin sets a message) -->
+    <div id="announcement-banner" style="display:none;background:var(--mint-dim);border:1px solid var(--mint);
+         border-radius:10px;padding:14px 20px;margin-bottom:20px;color:var(--mint);font-size:.9rem;">
+      <strong>📢 Message from support:</strong> <span id="announcement-text"></span>
+    </div>
+
+    <!-- Balance + Allocation -->
+    <div class="dash-grid-2" style="margin-bottom:24px;">
+      <div class="balance-card">
+        <span class="eyebrow">Total balance</span>
+        <div class="balance-amount" id="balance-amount">$0<span class="cents">.00</span></div>
+        <span class="pill" id="balance-pill" style="background:var(--mint-dim);color:var(--mint);">
+          ▲ 0% this period
+        </span>
+        <canvas id="balance-chart" width="600" height="120" style="margin-top:20px;"></canvas>
+      </div>
+      <div class="widget">
+        <div class="widget-head"><h3>Allocation</h3></div>
+        <div class="flex" style="gap:20px;">
+          <canvas id="alloc-chart" width="120" height="120"></canvas>
+          <ul id="alloc-legend" style="font-size:.85rem;display:flex;flex-direction:column;gap:10px;">
+            <li><span style="color:var(--mint);">●</span> BTC — <span id="alloc-btc">0</span>%</li>
+            <li><span style="color:var(--gold);">●</span> ETH — <span id="alloc-eth">0</span>%</li>
+            <li><span style="color:#8B7CFF;">●</span> Altcoins — <span id="alloc-alt">0</span>%</li>
+            <li><span style="color:var(--muted);">●</span> Stablecoins — <span id="alloc-stable">0</span>%</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick stats -->
+    <div class="dash-grid-3" style="margin-bottom:24px;">
+      <div class="widget quick-stat">
+        <div class="ico mint">↑</div>
+        <div><strong id="stat-deposited">$0</strong><span>Deposited (30d)</span></div>
+      </div>
+      <div class="widget quick-stat">
+        <div class="ico gold">◎</div>
+        <div><strong id="stat-rewards">$0</strong><span>Staking rewards</span></div>
+      </div>
+      <div class="widget quick-stat">
+        <div class="ico coral">↓</div>
+        <div><strong id="stat-withdrawn">$0</strong><span>Withdrawn (30d)</span></div>
+      </div>
+    </div>
+
+    <!-- Transactions -->
+    <div class="widget">
+      <div class="widget-head">
+        <h3>Recent transactions</h3>
+        <a href="transactions.html" class="btn btn-sm btn-ghost">View all</a>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Date</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead>
+        <tbody id="tx-table">
+          <tr><td colspan="4" style="text-align:center;color:var(--muted);padding:32px;">
+            No transactions yet.
+          </td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/charts.js"></script>
+
+<script type="module">
+import { auth, db } from '../assets/js/firebase-config.js';
+import { onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+import { doc, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+
+// Logout
+document.querySelectorAll('[data-logout]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    await signOut(auth);
+    window.location.href = '/auth/login.html';
+  });
+});
+
+// Sidebar toggle on mobile
+const sidebarToggle = document.querySelector('[data-sidebar-toggle]');
+const sidebar = document.querySelector('.dash-sidebar');
+if (sidebarToggle && sidebar) {
+  sidebarToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+}
+
+function fmt(n) {
+  return '$' + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function renderDashboard(data) {
+  const d = data.dashboard || {};
+
+  // Balance
+  const balance = d.balance || 0;
+  const change  = d.balanceChange || 0;
+  document.getElementById('balance-amount').innerHTML =
+    '$' + Math.floor(balance).toLocaleString() +
+    '<span class="cents">.' + String((balance % 1).toFixed(2)).slice(2) + '</span>';
+
+  const pill = document.getElementById('balance-pill');
+  const isUp = change >= 0;
+  pill.textContent = (isUp ? '▲' : '▼') + ' ' + Math.abs(change).toFixed(2) + '% this period';
+  pill.style.background = isUp ? 'var(--mint-dim)' : 'var(--coral-dim)';
+  pill.style.color       = isUp ? 'var(--mint)'    : 'var(--coral)';
+
+  // Balance chart (re-render)
+  const bc = document.getElementById('balance-chart');
+  if (window.CEPChart && bc) {
+    CEPChart.line(bc, CEPChart.randomWalk(28, Math.max(balance * 0.85, 1), balance * 0.04));
+  }
+
+  // Allocation
+  const alloc = d.allocation || {};
+  document.getElementById('alloc-btc').textContent    = alloc.btc    || 0;
+  document.getElementById('alloc-eth').textContent    = alloc.eth    || 0;
+  document.getElementById('alloc-alt').textContent    = alloc.altcoins || 0;
+  document.getElementById('alloc-stable').textContent = alloc.stablecoins || 0;
+  const ac = document.getElementById('alloc-chart');
+  if (window.CEPChart && ac) {
+    const total = (alloc.btc||0)+(alloc.eth||0)+(alloc.altcoins||0)+(alloc.stablecoins||0);
+    if (total > 0) {
+      CEPChart.donut(ac, [
+        { label:'BTC',         value: alloc.btc||0,         color:'#00D9A3' },
+        { label:'ETH',         value: alloc.eth||0,         color:'#F2B84B' },
+        { label:'Altcoins',    value: alloc.altcoins||0,    color:'#8B7CFF' },
+        { label:'Stablecoins', value: alloc.stablecoins||0, color:'#8993AB' }
+      ]);
+    }
+  }
+
+  // Quick stats
+  document.getElementById('stat-deposited').textContent = fmt(d.deposited30d);
+  document.getElementById('stat-rewards').textContent   = fmt(d.stakingRewards);
+  document.getElementById('stat-withdrawn').textContent = fmt(d.withdrawn30d);
+
+  // Announcement
+  const banner = document.getElementById('announcement-banner');
+  const annText = d.announcement || '';
+  if (annText.trim()) {
+    document.getElementById('announcement-text').textContent = annText;
+    banner.style.display = 'block';
+  } else {
+    banner.style.display = 'none';
+  }
+
+  // Transactions
+  const txs = d.transactions || [];
+  const tbody = document.getElementById('tx-table');
+  if (txs.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:32px;">No transactions yet.</td></tr>';
+  } else {
+    tbody.innerHTML = txs.map(tx => `
+      <tr>
+        <td>${tx.date || '—'}</td>
+        <td>${tx.type || '—'}</td>
+        <td class="mono">${tx.amount || '—'}</td>
+        <td><span class="pill ${tx.status === 'Completed' ? 'pill-up' : 'pill-down'}">${tx.status || '—'}</span></td>
+      </tr>`).join('');
+  }
+}
+
+// Auth check + real-time Firestore listener
+onAuthStateChanged(auth, user => {
+  if (!user) {
+    window.location.href = '/auth/login.html';
+    return;
+  }
+
+  // Populate name
+  onSnapshot(doc(db, 'users', user.uid), snap => {
+    if (!snap.exists()) { window.location.href = '/auth/login.html'; return; }
+    const data = snap.data();
+    document.getElementById('user-name').textContent = data.firstName || '';
+    renderDashboard(data);   // ← re-runs every time admin saves changes
+  });
+});
+</script>
+</body>
+</html>
