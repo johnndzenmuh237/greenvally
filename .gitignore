@@ -1,0 +1,13 @@
+node_modules/
+server/node_modules/
+.env
+server/.env
+.vercel
+*.log
+.DS_Store
+Thumbs.db
+firebase-debug.log
+firestore-debug.log
+/dist
+/build
+serviceAccountKey.json

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Us | Green Valley Bilingual Academy</title>
+<meta name="description" content="Get in touch with Green Valley Bilingual Academy — address, phone, email and a contact form." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css" />
+<link rel="stylesheet" href="/assets/css/responsive.css" />
+</head>
+<body>
+<div id="siteHeader"></div>
+<section class="section">
+  <div class="container" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;">
+    <div>
+      <h1>Get in touch</h1>
+      <p>We'd love to hear from you — whether it's a question about admissions, fees, or anything else.</p>
+      <p><strong>Address:</strong> Bonamoussadi, Douala, Cameroon</p>
+      <p><strong>Phone:</strong> +237 6 70 00 00 00</p>
+      <p><strong>Email:</strong> info@greenvalleyacademy.example</p>
+      <p><strong>Office hours:</strong> Mon–Fri, 7:30 AM – 4:30 PM</p>
+    </div>
+    <form class="card card-pad" id="contactForm">
+      <div class="field"><label>Full name</label><input name="name" required /></div>
+      <div class="field"><label>Email</label><input name="email" type="email" required /></div>
+      <div class="field"><label>Message</label><textarea name="message" rows="5" required></textarea></div>
+      <button class="btn btn-primary btn-block" type="submit">Send Message</button>
+      <p class="hint text-muted" style="margin-top:10px;">This form is a UI placeholder — wire it to a mail/CRM endpoint of your choice in production.</p>
+    </form>
+  </div>
+</section>
+<div id="siteFooter"></div>
+<script src="/assets/js/config.js"></script>
+<script type="module" src="/assets/js/public-layout.js"></script>
+<script>
+document.getElementById('contactForm').addEventListener('submit', (e) => { e.preventDefault(); alert('Thanks! We will get back to you shortly.'); e.target.reset(); });
+</script>
+</body>
+</html>

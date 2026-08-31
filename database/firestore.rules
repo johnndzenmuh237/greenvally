@@ -1,0 +1,80 @@
+rules_version = '2';
+
+/**
+ * These rules are a SECOND layer of defense. The primary access-control
+ * logic lives in the Express API (server/middleware/auth.js + roles.js),
+ * which uses the Firebase Admin SDK and therefore bypasses these rules
+ * entirely. These rules exist so that even if someone obtained a client-side
+ * Firebase config and tried to talk to Firestore directly (bypassing the
+ * API), they still could not read/write data they shouldn't.
+ *
+ * General policy: NO direct client writes to any collection. All writes
+ * go through the API (which uses the Admin SDK). Reads are limited to a
+ * student/teacher reading their own linked record.
+ */
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function myProfile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function myRole() {
+      return isSignedIn() ? myProfile().role : null;
+    }
+
+    function isStaff() {
+      return myRole() in ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'ACCOUNTANT', 'HR'];
+    }
+
+    // Users can read their own profile only.
+    match /users/{uid} {
+      allow read: if isSignedIn() && request.auth.uid == uid;
+      allow write: if false; // only the Admin SDK (server) may write user profiles
+    }
+
+    // A student may read only their own linked student document.
+    match /students/{studentId} {
+      allow read: if isStaff()
+        || (myRole() == 'TEACHER')
+        || (myRole() == 'STUDENT' && myProfile().linkedStudentId == studentId);
+      allow write: if false;
+    }
+
+    match /invoices/{invoiceId} {
+      allow read: if isStaff()
+        || (myRole() == 'STUDENT' && resource.data.studentId == myProfile().linkedStudentId);
+      allow write: if false;
+    }
+
+    match /payments/{paymentId} {
+      allow read: if isStaff()
+        || (myRole() == 'STUDENT' && resource.data.studentId == myProfile().linkedStudentId);
+      allow write: if false;
+    }
+
+    match /employees/{employeeId} {
+      allow read: if isStaff()
+        || (myRole() == 'TEACHER' && myProfile().linkedEmployeeId == employeeId);
+      allow write: if false;
+    }
+
+    // Public, read-only reference data (used by the public website).
+    match /classes/{doc=**} { allow read: if true; allow write: if false; }
+    match /classCategories/{doc=**} { allow read: if true; allow write: if false; }
+    match /subjects/{doc=**} { allow read: if true; allow write: if false; }
+    match /academicSessions/{doc=**} { allow read: if true; allow write: if false; }
+    match /terms/{doc=**} { allow read: if true; allow write: if false; }
+    match /settings/{doc=**} { allow read: if true; allow write: if false; }
+
+    // Everything else: staff-only read, no direct client writes at all.
+    match /{collection}/{docId} {
+      allow read: if isStaff();
+      allow write: if false;
+    }
+  }
+}

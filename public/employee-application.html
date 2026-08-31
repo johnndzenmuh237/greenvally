@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Careers - Employee Application | Green Valley Bilingual Academy</title>
+<meta name="description" content="Apply for a teaching or staff position at Green Valley Bilingual Academy." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css" />
+<link rel="stylesheet" href="/assets/css/responsive.css" />
+</head>
+<body>
+<div id="siteHeader"></div>
+<section class="section">
+  <div class="container" style="max-width:720px;">
+    <div class="section-head"><h1>Careers at Green Valley</h1><p>We're always looking for great teachers and staff. Apply below.</p></div>
+
+    <div id="successPanel" class="card card-pad hidden text-center">
+      <div class="stamp-badge" style="margin:0 auto 16px;">APPLICATION<br/>RECEIVED</div>
+      <h2>Thank you for applying!</h2>
+      <p>Your application number is <strong id="appNumber" class="mono"></strong>. Our HR team will review it and reach out if shortlisted.</p>
+      <a href="/index.html" class="btn btn-primary">Back to Home</a>
+    </div>
+
+    <form id="empForm" class="card card-pad">
+      <div class="form-grid">
+        <div class="field"><label>First name *</label><input name="firstName" required /></div>
+        <div class="field"><label>Last name *</label><input name="lastName" required /></div>
+        <div class="field"><label>Phone *</label><input name="phone" required /></div>
+        <div class="field"><label>Email</label><input name="email" type="email" /></div>
+        <div class="field form-row-full"><label>Address</label><input name="address" /></div>
+        <div class="field form-row-full"><label>Position applying for *</label><input name="positionAppliedFor" required placeholder="e.g. Teacher, Accountant, Security Officer" /></div>
+        <div class="field form-row-full"><label>Qualifications</label><textarea name="qualifications" rows="2"></textarea></div>
+        <div class="field form-row-full"><label>Experience</label><textarea name="experience" rows="2"></textarea></div>
+      </div>
+      <button type="submit" class="btn btn-accent btn-block" id="submitBtn">Submit Application</button>
+    </form>
+  </div>
+</section>
+<div id="siteFooter"></div>
+<script src="/assets/js/config.js"></script>
+<script type="module" src="/assets/js/public-layout.js"></script>
+<script type="module" src="/assets/js/public-employee-application.js"></script>
+</body>
+</html>

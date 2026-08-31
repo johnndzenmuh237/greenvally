@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Log In | Green Valley Bilingual Academy</title>
+<meta name="robots" content="noindex,nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css" />
+<link rel="stylesheet" href="/assets/css/responsive.css" />
+<link rel="stylesheet" href="/assets/css/auth.css" />
+</head>
+<body>
+<div class="auth-shell">
+  <div class="auth-visual">
+    <div class="brand" style="color:#fff;"><span class="mark" style="background:#e0a93a;color:#12203d;">GV</span> Green Valley Academy</div>
+    <p class="quote">"Every login here connects to one record — one student, one balance, one truth."</p>
+    <p style="color:rgba(255,255,255,.6);font-size:0.85rem;">Student &amp; Parent · Teacher &amp; Employee · Admin</p>
+  </div>
+  <div class="auth-form-side">
+    <div class="auth-box">
+      <a href="/index.html" class="text-muted" style="font-size:.85rem;">&larr; Back to website</a>
+      <h1 style="margin-top:14px;">Welcome back</h1>
+      <p class="text-muted">Log in to your portal. Everyone — students, teachers, and staff — signs in here.</p>
+
+      <form id="loginForm" style="margin-top:20px;">
+        <div class="field"><label>Email</label><input name="email" type="email" required /></div>
+        <div class="field"><label>Password</label><input name="password" type="password" required /></div>
+        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Log In</button>
+      </form>
+      <p style="margin-top:14px;text-align:center;"><a href="#" id="forgotBtn">Forgot your password?</a></p>
+      <p class="text-muted" style="margin-top:24px;font-size:.8rem;">New student? <a href="/registration.html">Register here</a>. Applying for a job? <a href="/employee-application.html">Apply here</a>.</p>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/config.js"></script>
+<script type="module" src="/assets/js/public-login.js"></script>
+</body>
+</html>

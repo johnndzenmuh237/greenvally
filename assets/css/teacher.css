@@ -1,0 +1,7 @@
+/* Student portal specific accents */
+.welcome-banner { background: linear-gradient(120deg, var(--indigo-600), var(--navy-800)); color: #fff; border-radius: var(--radius-lg); padding: 26px; margin-bottom: 22px; }
+.welcome-banner h1 { color: #fff; }
+.id-card { max-width: 340px; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--slate-200); }
+.id-card .head { background: var(--navy-900); color: #fff; padding: 14px 18px; display: flex; align-items: center; gap: 10px; }
+.id-card .body { padding: 18px; display: flex; gap: 14px; }
+.id-card .photo { width: 64px; height: 64px; border-radius: 10px; background: var(--slate-100); }
