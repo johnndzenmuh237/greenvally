@@ -1,0 +1,29 @@
+<svg viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of students reading in the library">
+<style>
+  .fl { animation: fy 5.4s ease-in-out infinite; transform-origin: center; }
+  @keyframes fy { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+</style>
+<rect width="640" height="480" fill="#e7ecfb"/>
+<g opacity="0.5">
+  <rect x="0" y="0" width="640" height="180" fill="#dbe0f0"/>
+  <rect x="30" y="20" width="20" height="140" fill="#3457c4"/>
+  <rect x="60" y="30" width="20" height="130" fill="#e0a93a"/>
+  <rect x="90" y="15" width="20" height="145" fill="#1e8e5a"/>
+  <rect x="120" y="35" width="20" height="125" fill="#d64545"/>
+  <rect x="500" y="20" width="20" height="140" fill="#3457c4"/>
+  <rect x="530" y="30" width="20" height="130" fill="#e0a93a"/>
+  <rect x="560" y="15" width="20" height="145" fill="#1e8e5a"/>
+  <rect x="590" y="35" width="20" height="125" fill="#d64545"/>
+</g>
+<ellipse cx="320" cy="420" rx="260" ry="30" fill="#c9d3f2" opacity="0.5"/>
+<g class="fl">
+  <circle cx="260" cy="260" r="24" fill="#d68b5c"/>
+  <rect x="236" y="284" width="48" height="60" rx="12" fill="#3457c4"/>
+  <rect x="230" y="320" width="60" height="36" rx="4" fill="#ffffff" stroke="#c9d3f2" stroke-width="2"/>
+</g>
+<g class="fl" style="animation-delay:-2s">
+  <circle cx="380" cy="255" r="24" fill="#c78f22"/>
+  <rect x="356" y="279" width="48" height="60" rx="12" fill="#e0a93a"/>
+  <rect x="350" y="316" width="60" height="36" rx="4" fill="#ffffff" stroke="#c9d3f2" stroke-width="2"/>
+</g>
+</svg>

@@ -1,0 +1,16 @@
+<svg viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of students collaborating around a table">
+<style>
+  .b1 { animation: fy 5.2s ease-in-out infinite; transform-origin: center; }
+  .b2 { animation: fy 4.6s ease-in-out infinite; animation-delay: -2s; transform-origin: center; }
+  .b3 { animation: fy 5.8s ease-in-out infinite; animation-delay: -1s; transform-origin: center; }
+  @keyframes fy { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+</style>
+<rect width="640" height="480" fill="#fbf1dc"/>
+<ellipse cx="320" cy="410" rx="260" ry="30" fill="#f0d9a8" opacity="0.6"/>
+<rect x="180" y="260" width="280" height="24" rx="8" fill="#ffffff" stroke="#e7d3a0" stroke-width="3"/>
+<rect x="210" y="220" width="90" height="60" rx="6" fill="#3457c4" opacity="0.85"/>
+<rect x="330" y="215" width="80" height="65" rx="6" fill="#e0a93a" opacity="0.9"/>
+<g class="b1"><circle cx="230" cy="180" r="26" fill="#d68b5c"/><rect x="204" y="206" width="52" height="55" rx="14" fill="#1e8e5a"/></g>
+<g class="b2"><circle cx="340" cy="165" r="26" fill="#c78f22"/><rect x="314" y="191" width="52" height="55" rx="14" fill="#3457c4"/></g>
+<g class="b3"><circle cx="440" cy="182" r="26" fill="#a86b3d"/><rect x="414" y="208" width="52" height="55" rx="14" fill="#d64545"/></g>
+</svg>

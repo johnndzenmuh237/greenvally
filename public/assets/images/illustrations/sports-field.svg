@@ -1,0 +1,16 @@
+<svg viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of students playing sports on the school field">
+<style>
+  .run1 { animation: run 1.8s ease-in-out infinite; transform-origin: center; }
+  .run2 { animation: run 2.1s ease-in-out infinite; animation-delay: -0.6s; transform-origin: center; }
+  @keyframes run { 0%,100% { transform: translate(0,0); } 50% { transform: translate(6px,-8px); } }
+  .bounce { animation: bnc 1.4s ease-in-out infinite; transform-origin: center; }
+  @keyframes bnc { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+</style>
+<rect width="640" height="480" fill="#dff3ea"/>
+<rect x="0" y="260" width="640" height="220" fill="#8fd0a6"/>
+<circle cx="320" cy="260" r="70" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.7"/>
+<line x1="320" y1="260" x2="320" y2="480" stroke="#ffffff" stroke-width="4" opacity="0.7"/>
+<g class="run1"><circle cx="220" cy="330" r="22" fill="#d68b5c"/><rect x="198" y="352" width="44" height="46" rx="12" fill="#d64545"/></g>
+<g class="run2"><circle cx="420" cy="320" r="22" fill="#a86b3d"/><rect x="398" y="342" width="44" height="46" rx="12" fill="#3457c4"/></g>
+<circle class="bounce" cx="320" cy="340" r="14" fill="#12203d"/>
+</svg>

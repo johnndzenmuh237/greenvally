@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://greenvalleyacademy.example/index.html</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://greenvalleyacademy.example/about.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://greenvalleyacademy.example/admissions.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://greenvalleyacademy.example/classes.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://greenvalleyacademy.example/teachers.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://greenvalleyacademy.example/news.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://greenvalleyacademy.example/events.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://greenvalleyacademy.example/contact.html</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://greenvalleyacademy.example/registration.html</loc><changefreq>yearly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://greenvalleyacademy.example/employee-application.html</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://greenvalleyacademy.example/login.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+</urlset>

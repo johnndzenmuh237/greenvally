@@ -3,24 +3,62 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Classes | Green Valley Bilingual Academy</title>
-<meta name="description" content="Browse all classes offered at Green Valley Bilingual Academy, from Nursery through Secondary." />
+<title>Classes — Nursery, Primary & Secondary | Green Valley Bilingual Academy</title>
+<meta name="description" content="Browse every class offered at Green Valley Bilingual Academy: Nursery 1-3, Primary Class 1-6, and Secondary Form 1-5, with bilingual instruction throughout." />
+<link rel="canonical" href="https://greenvalleyacademy.example/classes.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Classes at Green Valley Bilingual Academy" />
+<meta property="og:description" content="Nursery through Secondary — every class, live from our records." />
+<meta name="theme-color" content="#12203d" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css" />
 <link rel="stylesheet" href="/assets/css/responsive.css" />
+<link rel="stylesheet" href="/assets/css/marketing.css" />
 </head>
 <body>
 <div id="siteHeader"></div>
+
 <section class="section">
   <div class="container">
-    <div class="section-head"><h1>Our Classes</h1><p>Nursery through Secondary — every class, live from our records.</p></div>
+    <div class="section-head" data-reveal>
+      <h1>Our Classes</h1>
+      <p>Nursery through Secondary — a bilingual curriculum at every stage, with class sizes kept small enough for every child to be known.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container card-grid">
+    <div class="feature-card" data-reveal data-reveal-delay="1">
+      <div class="ph-photo wide" style="margin-bottom:14px;"><img src="/assets/images/illustrations/students-collaborating.svg" alt="Nursery students at Green Valley Academy" loading="lazy" /></div>
+      <h3>Nursery (Ages 3–5)</h3>
+      <p class="text-muted">Nursery 1, 2 and 3. Play-based learning that builds language, motor skills, and early numeracy through structured, joyful activity.</p>
+    </div>
+    <div class="feature-card" data-reveal data-reveal-delay="2">
+      <div class="ph-photo wide" style="margin-bottom:14px;"><img src="/assets/images/illustrations/classroom-scene.svg" alt="Primary students at Green Valley Academy" loading="lazy" /></div>
+      <h3>Primary (Class 1–6)</h3>
+      <p class="text-muted">A strong bilingual foundation in literacy, numeracy, science and social studies, preparing every child for Secondary success.</p>
+    </div>
+    <div class="feature-card" data-reveal data-reveal-delay="3">
+      <div class="ph-photo wide" style="margin-bottom:14px;"><img src="/assets/images/illustrations/science-lab.svg" alt="Secondary students at Green Valley Academy" loading="lazy" /></div>
+      <h3>Secondary (Form 1–5)</h3>
+      <p class="text-muted">Exam-focused instruction across Sciences, Arts and Languages, with dedicated laboratory time and university-preparation support.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal><h2>All Classes</h2><p>Live from our records — grouped by category.</p></div>
     <div id="classesRoot"><div class="spinner" style="margin:0 auto;"></div></div>
   </div>
 </section>
+
 <div id="siteFooter"></div>
 <script src="/assets/js/config.js"></script>
 <script type="module" src="/assets/js/public-layout.js"></script>
 <script type="module" src="/assets/js/public-classes.js"></script>
+<script src="/assets/js/marketing.js"></script>
 </body>
 </html>

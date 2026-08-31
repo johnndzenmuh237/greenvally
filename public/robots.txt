@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /student/
+Disallow: /teacher/
+Disallow: /employee/
+Disallow: /login.html
+
+Sitemap: https://greenvalleyacademy.example/sitemap.xml

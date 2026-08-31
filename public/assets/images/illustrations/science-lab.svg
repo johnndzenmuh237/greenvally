@@ -1,0 +1,16 @@
+<svg viewBox="0 0 640 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of students in a science laboratory">
+<style>
+  .p { animation: pulse 2.6s ease-in-out infinite; transform-origin: center; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+  .fl { animation: fy 5s ease-in-out infinite; transform-origin: center; }
+  @keyframes fy { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+</style>
+<rect width="640" height="480" fill="#e2f6ec"/>
+<rect x="0" y="300" width="640" height="180" fill="#c9ecd8"/>
+<rect x="120" y="260" width="400" height="50" rx="8" fill="#ffffff" stroke="#a9d9bd" stroke-width="3"/>
+<g class="p"><rect x="160" y="190" width="30" height="70" rx="6" fill="#1e8e5a" opacity="0.5"/></g>
+<g class="p" style="animation-delay:-1s"><circle cx="260" cy="230" r="26" fill="#3457c4" opacity="0.45"/></g>
+<path d="M340 260 v-50 l-14 -30 h48 l-14 30 v50 Z" fill="#e0a93a" opacity="0.7"/>
+<g class="fl"><circle cx="220" cy="200" r="24" fill="#d68b5c"/><rect x="196" y="224" width="48" height="42" rx="12" fill="#12203d"/></g>
+<g class="fl" style="animation-delay:-2s"><circle cx="420" cy="196" r="24" fill="#c78f22"/><rect x="396" y="220" width="48" height="42" rx="12" fill="#1e8e5a"/></g>
+</svg>
